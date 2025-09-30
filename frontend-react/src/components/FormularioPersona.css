@@ -1,0 +1,256 @@
+/* src/components/FormularioPersona.css */
+
+/* Variables de color */
+:root {
+    --primary-color: #e53935; /* Rojo coral de la imagen */
+    --secondary-color: #2c3e50; /* Azul oscuro de la imagen */
+    --text-light: #ffffff;
+    --text-dark: #333;
+    --input-bg: #ffffff;
+    --input-border: #ccc;
+    --button-facebook: #3b5998;
+    --button-twitter: #00acee;
+    --link-color: #61dafb; /* Un azul para enlaces */
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: var(--secondary-color); /* Fondo global */
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Contenedor principal del formulario */
+.form-container {
+    background-color: var(--secondary-color);
+    width: 100%;
+    max-width: 800px; /* Ajusta el ancho máximo del formulario */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden; /* Para que el header y footer queden bien */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra superior (header) */
+.header-bar {
+    background-color: var(--primary-color);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-light);
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.header-bar .logo {
+    font-size: 1.5em;
+    font-weight: 900;
+}
+
+.header-bar .account-link a {
+    color: var(--text-light);
+    text-decoration: underline;
+    margin-left: 5px;
+}
+
+/* Contenido principal del formulario */
+.form-content {
+    padding: 30px;
+    background-color: var(--secondary-color); /* Asegura que el fondo sea azul oscuro */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Flechas decorativas (puedes ajustar o eliminar si no te gustan) */
+.form-content::before, .form-content::after {
+    content: '>>>>>'; /* Repite flechas para el efecto */
+    position: absolute;
+    right: 15px;
+    color: rgba(255, 255, 255, 0.05); /* Muy tenue */
+    font-size: 3em;
+    font-weight: bold;
+    transform: rotate(90deg); /* Gira las flechas */
+    pointer-events: none; /* Para que no interfieran con clics */
+}
+
+.form-content::before {
+    top: 20px;
+    opacity: 0.7;
+}
+.form-content::after {
+    bottom: 20px;
+    opacity: 0.5;
+}
+
+
+.form-title {
+    color: var(--text-light);
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    text-align: center; /* Alinea el título al centro */
+}
+
+.status-message {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.status-message.success {
+    background-color: #28a745; /* Verde para éxito */
+    color: var(--text-light);
+}
+
+.status-message.error {
+    background-color: #dc3545; /* Rojo para error */
+    color: var(--text-light);
+}
+
+.register-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas para los inputs */
+    gap: 20px 30px; /* Espacio entre filas y columnas */
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    font-size: 0.9em;
+}
+
+.input-group input[type="text"],
+.input-group input[type="date"],
+.input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    background-color: var(--input-bg);
+    color: var(--text-dark);
+    font-size: 1em;
+    box-sizing: border-box; /* Incluye padding y border en el ancho */
+}
+
+/* Estilos específicos para radiobuttons */
+.radio-group {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacio entre los radiobuttons */
+    flex-wrap: wrap; /* Para que se ajusten en pantallas pequeñas */
+}
+
+.radio-group input[type="radio"] {
+    width: auto; /* Ancho automático para no ser un bloque completo */
+    margin-right: 5px;
+}
+.radio-group label {
+    margin-bottom: 0; /* Elimina margen inferior de la etiqueta del radio */
+    font-weight: normal; /* Etiquetas de radio más suaves */
+}
+
+/* Estilo para mensajes de error de validación */
+.error-text {
+    color: #ffdddd; /* Rojo claro para el texto de error */
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Checkbox de términos y condiciones */
+.checkbox-group {
+    grid-column: span 2; /* Ocupa ambas columnas */
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 20px; /* Tamaño del checkbox */
+    height: 20px;
+}
+
+.checkbox-group label {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin-bottom: 0; /* Asegura que no haya margen extra */
+}
+
+.checkbox-group a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Botón de envío principal */
+.submit-button {
+    grid-column: span 2; /* Ocupa ambas columnas */
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 15px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+.submit-button:hover {
+    background-color: #c0302c; /* Tono más oscuro al pasar el mouse */
+}
+
+/* Footer */
+.footer-bar {
+    background-color: #1a252f; /* Un azul más oscuro para el footer */
+    padding: 15px 30px;
+    text-align: center;
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Media Queries para responsividad (ajuste a pantallas más pequeñas) */
+@media (max-width: 768px) {
+    .register-form {
+        grid-template-columns: 1fr; /* Una sola columna en pantallas pequeñas */
+    }
+    .input-group, .checkbox-group, .submit-button {
+        grid-column: span 1; /* Ocupan una sola columna */
+    }
+    .form-title {
+        font-size: 1.8em;
+    }
+    .header-bar {
+        flex-direction: column; /* Apila el logo y el enlace en móvil */
+        gap: 10px;
+    }
+    .form-content::before, .form-content::after {
+        font-size: 2em; /* Flechas más pequeñas en móvil */
+    }
+}
+/* src/components/FormularioPersona.css */
+
+/* ... (mantén tus estilos existentes) ... */
+
+/* Estilo para el mensaje de error debajo del campo */
+.error-text {
+    color: #e74c3c; /* Rojo de error */
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: block;
+    font-weight: 500;
+}

@@ -1,0 +1,141 @@
+/* FormularioPersona.css - estilos del formulario */
+.form-wrapper {
+  background: #253243;
+  min-height: 100vh;
+  padding: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.person-form {
+  width: 100%;
+  max-width: 980px;
+  background: transparent;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.form-title {
+  color: #ffffff;
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 30px;
+  align-items: start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  color: #dfeaf2;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.field input[type="text"],
+.field input[type="date"],
+.field select {
+  background: #ffffff;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #2b2b2b;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset;
+  outline: none;
+}
+
+.field input[type="text"]::placeholder,
+.field input[type="date"]::placeholder {
+  color: #9aa6b2;
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #7a8a95 50%),
+                    linear-gradient(135deg, #7a8a95 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+.radio-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-top: 6px;
+}
+
+.radio-inline {
+  color: #dfeaf2;
+  font-size: 14px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.error-msg {
+  color: #ff4d4f;
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-save {
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(31,111,235,0.12);
+}
+
+.status {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.status.ok {
+  color: #0a8a56;
+  background: rgba(10,138,86,0.08);
+  border: 1px solid rgba(10,138,86,0.16);
+}
+.status.bad {
+  color: #d93b3b;
+  background: rgba(217,59,59,0.06);
+  border: 1px solid rgba(217,59,59,0.12);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .person-form {
+    max-width: 560px;
+  }
+}

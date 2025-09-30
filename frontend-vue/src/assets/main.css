@@ -1,0 +1,24 @@
+/* src/assets/main.css */
+
+/* Define el color de fondo para el body */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #2c3e50; /* Fondo azul oscuro */
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* El contenedor principal de Vue debe ser flex para centrar */
+#app {
+    width: 100%;
+    min-height: 100vh; /* Asegura que la app ocupe todo el espacio */
+    display: flex;
+    flex-direction: column; /* Organiza los elementos verticalmente */
+    align-items: center; /* Centra horizontalmente */
+    padding-top: 50px; /* Deja espacio para que el menú no se pegue al borde */
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/* Asegúrate de que los estilos de FormularioPersona.css y ListaPersonas.vue 
+   también estén correctos, ya que definen el color del formulario. */
